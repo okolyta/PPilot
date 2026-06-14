@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PreisPilot – Anleitung</title>
+<style>
+  :root { --paper:#F2F5F8; --ink:#16222E; --card:#fff; --line:#DAE2EA; --muted:#5C6B7A; --accent:#FF5A1F; --drop:#0B915F; --mono:"Cascadia Mono",Consolas,ui-monospace,monospace; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.65 system-ui,"Segoe UI",sans-serif; }
+  header { background:var(--ink); color:#fff; padding:34px 20px; text-align:center; }
+  header .mark { display:inline-block; font:800 16px/1 var(--mono); background:var(--accent); padding:7px 11px; border-radius:4px 14px 14px 4px; margin-bottom:10px; }
+  header h1 { margin:0; font-size:30px; letter-spacing:-.02em; }
+  header p { color:#B9C6D2; margin:8px 0 0; }
+  main { max-width:760px; margin:0 auto; padding:26px 18px 80px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 26px; margin-bottom:18px; box-shadow:0 1px 2px rgba(22,34,46,.06); }
+  h2 { margin:0 0 10px; font-size:20px; }
+  h2 .num { color:var(--accent); font-family:var(--mono); margin-right:8px; }
+  ol li, ul li { margin-bottom:9px; }
+  code, kbd { font-family:var(--mono); background:#E7EEF4; padding:2px 7px; border-radius:5px; font-size:14px; }
+  .tipp { border-left:4px solid var(--drop); background:#F0FAF5; padding:10px 14px; border-radius:0 8px 8px 0; margin:12px 0; font-size:15px; }
+  .achtung { border-left:4px solid var(--accent); background:#FFF4EF; padding:10px 14px; border-radius:0 8px 8px 0; margin:12px 0; font-size:15px; }
+  .muted { color:var(--muted); font-size:14.5px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td { padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  td:first-child { font-weight:700; white-space:nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">−5%</div>
+  <h1>PreisPilot</h1>
+  <p>Dein Preis-Radar. Einmal einrichten, dann meldet er sich von selbst.</p>
+</header>
+<main>
+
+<section>
+  <h2><span class="num">1</span>Starten – das war’s schon</h2>
+  <ol>
+    <li>Den PreisPilot-Ordner irgendwohin entpacken, wo er bleiben darf (z.&nbsp;B. <code>C:\PreisPilot</code>). <span class="muted">Nicht in den Downloads liegen lassen.</span></li>
+    <li>Doppelklick auf <code>Start.bat</code>.</li>
+    <li>Ein schwarzes Fenster geht auf (das ist der Motor – <b>minimieren, nicht schließen</b>) und dein Browser öffnet automatisch das Dashboard.</li>
+  </ol>
+  <div class="tipp">Es muss nichts installiert werden. Kein Setup, keine Adminrechte, keine Registry. Löschen = Ordner löschen, fertig.</div>
+  <p class="muted">Falls eine Meldung kommt, dass Node.js fehlt: <a href="https://nodejs.org">nodejs.org</a> öffnen, den grünen LTS-Knopf laden, installieren (immer „Weiter“), dann <code>Start.bat</code> erneut doppelklicken. Auf deinem Rechner ist Node aber schon drauf.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Den ersten Artikel beobachten</h2>
+  <ol>
+    <li>Produktseite im Shop öffnen (z.&nbsp;B. bei Galaxus), Adresse oben kopieren.</li>
+    <li>Im Dashboard oben in das große Feld einfügen → <b>Beobachten</b> klicken.</li>
+    <li>PreisPilot prüft sofort, holt sich Name und Preis selbst und prüft ab dann automatisch weiter (Standard: jede Stunde).</li>
+  </ol>
+  <p>Klick auf eine Artikelzeile öffnet die Details: Preisverlauf, eigenes Prüfintervall, eigene Alarmschwelle, Notizen (z.&nbsp;B. für Rabattcodes), Pause-Schalter.</p>
+  <div class="tipp"><b>Preisvergleich eingebaut:</b> PreisPilot erkennt bei den meisten Shops automatisch die EAN des Produkts (steht dann als „EAN ✓“ in der Zeile). In den Details öffnen dir zwei Knöpfe den exakten Treffer bei Idealo und Geizhals – Geizhals direkt nach <b>Gesamtpreis inkl. Versand</b> sortiert. Du kannst die EAN auch von Hand eintragen oder einen direkten Idealo-/Geizhals-Produktlink hinterlegen.</div>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Alarme aufs Handy (Telegram, einmalig 3 Minuten)</h2>
+  <ol>
+    <li>In Telegram nach <b>@BotFather</b> suchen und <code>/newbot</code> senden. Er fragt zwei Dinge: einen Anzeigenamen (z.&nbsp;B. „Mein PreisPilot“) und einen Benutzernamen, der auf <code>bot</code> endet (z.&nbsp;B. <code>MeinPreisPilot_bot</code>).</li>
+    <li>BotFather schickt dir einen langen <b>Schlüssel</b> (sieht aus wie <code>123456789:AAH…</code>). Diesen kopieren.</li>
+    <li>Im Dashboard: <b>Einstellungen → Alarme aufs Handy</b> → Schlüssel einfügen → <b>Bot prüfen</b>.</li>
+    <li>Deinem neuen Bot in Telegram irgendwas schreiben (z.&nbsp;B. „Start“), dann im Dashboard <b>Meinen Chat automatisch finden</b> klicken.</li>
+    <li><b>Testnachricht senden</b> – wenn’s auf dem Handy pingt: geschafft. Haken bei „Alarme aktiv“ setzen und <b>Speichern</b>.</li>
+  </ol>
+  <p class="muted">Du bestimmst selbst, was gemeldet wird: Preis gefallen, gestiegen, wieder verfügbar, ausverkauft – einzeln an- und abschaltbar. Die Alarmschwelle (z.&nbsp;B. erst ab 5&nbsp;% Änderung) stellst du global und pro Artikel ein.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Erweiterte Erkennung &amp; Klick-Helfer</h2>
+  <p>Viele Shops (Galaxus, Völkner …) funktionieren sofort. Für sture Shops mit Schutzmauern (MediaMarkt/Saturn) und für den <b>Klick-Helfer</b> braucht PreisPilot einen unsichtbaren Mini-Browser:</p>
+  <ol>
+    <li><b>Einstellungen → Erweiterte Erkennung → Jetzt installieren</b> klicken.</li>
+    <li>Ein paar Minuten warten (läuft im Hintergrund, du kannst alles weiterbenutzen). Fertig, wenn dort „installiert &amp; aktiv“ steht.</li>
+  </ol>
+  <p><b>Klick-Helfer:</b> Erkennt PreisPilot bei einem Shop den Preis mal nicht, öffnest du in den Artikel-Details „Preis anklicken – für den ganzen Shop“. Es öffnet sich ein Browserfenster, du klickst genau auf den Preis – ab dann weiß PreisPilot bei <i>allen</i> Artikeln dieses Shops, wo er hinschauen muss.</p>
+  <div class="tipp">So bleibt es günstig: Erst schaut PreisPilot auf deinen angeklickten Bereich, dann in die unsichtbaren Produktdaten der Seite – beides kostenlos. Nur wenn beides nichts findet, fragt er (falls eingerichtet) die KI.</div>
+</section>
+
+<section>
+  <h2><span class="num">5</span>KI-Backup einrichten (optional)</h2>
+  <ol>
+    <li><b>Einstellungen → KI-Backup</b>: Deinen OpenRouter-Schlüssel einfügen.</li>
+    <li><b>Modelle laden</b> klicken – die Liste kommt live von OpenRouter, mit Preis, günstigste zuerst. Eins auswählen.</li>
+    <li><b>Verbindung testen</b>, Haken bei „KI-Backup verwenden“, <b>Speichern</b>.</li>
+  </ol>
+  <p class="muted">Anbieter sind frei austauschbar: Über „+ Anbieter hinzufügen“ kannst du jederzeit andere Dienste mit eigener Adresse, Schlüssel und Modell anlegen und per Klick aktiv schalten – ganz ohne Programmieren.</p>
+</section>
+
+<section>
+  <h2><span class="num">6</span>Deals für MyDealz vorbereiten</h2>
+  <p>Im Reiter <b>Deals</b> bereitest du einen Schnäppchen-Post vor. Zwei Wege: <b>+ Neuer Deal</b> für einen leeren Start, oder in den Details eines beobachteten Artikels auf <b>Deal erstellen</b> – dann sind Name, Preis, UVP, Händler und Vergleichslink schon ausgefüllt.</p>
+  <ol>
+    <li>Felder ergänzen oder anpassen (Preis, UVP/VGP, Versand, Händler, Code, Produktlink, Vergleichslink).</li>
+    <li><b>Daten holen</b> neben dem Produktlink liest die Seite aus und füllt automatisch Titel, Preis, UVP, Händler, Produktbild, Produktdaten und – wenn eine EAN gefunden wird – den Geizhals-Vergleichslink. Es werden nur leere Felder gefüllt, deine Eingaben bleiben.</li>
+    <li><b>Titel vorschlagen lassen</b> baut dir einen MyDealz-tauglichen Titel.</li>
+    <li>Den <b>besten Vergleichspreis</b> liest du bei Idealo/Geizhals ab und trägst ihn ein – PreisPilot rechnet die Ersparnis aus und nennt sie im Text.</li>
+    <li>Beim Beschreibungstext wählst du <b>Vorlage</b> (ohne KI) oder <b>KI in meinem Stil</b> und klickst <b>Text erzeugen</b>. Bei der KI kannst du eine bestimmte Sprachprobe erzwingen oder automatisch die passende wählen lassen, und optional kleine Tippfehler einbauen.</li>
+    <li>Jedes Feld hat einen eigenen <b>Kopieren</b>-Knopf. Du öffnest MyDealz und fügst die Teile dort ein – volle Kontrolle, nichts wird automatisch gepostet.</li>
+  </ol>
+  <div class="tipp">Für die KI-Texte: Lege unter <b>Einstellungen → Meine Sprachproben</b> echte Texte von dir an, mit Stichwörtern wie „pool, garten“. PreisPilot wählt beim Schreiben automatisch die zum Produkt passenden aus und schickt nur die mit – das spart Kosten und trifft deinen Ton. Du kannst jederzeit weitere hinzufügen.</div>
+</section>
+
+<section>
+  <h2><span class="num">7</span>Automatisch mit Windows starten</h2>
+  <p>Doppelklick auf <code>Autostart-Einrichten.bat</code> – ab dann läuft PreisPilot nach jedem Hochfahren unsichtbar im Hintergrund (kein schwarzes Fenster). Das Dashboard erreichst du immer unter <code>http://localhost:3210</code> (am besten als Lesezeichen speichern).</p>
+  <p class="muted">Rückgängig: <code>Autostart-Entfernen.bat</code>. Sofort beenden: Task-Manager → „Node.js JavaScript Runtime“ beenden.</p>
+</section>
+
+<section>
+  <h2><span class="num">8</span>Sicherung in Google Drive</h2>
+  <p>In <b>Einstellungen → Sicherung</b> als Backup-Ordner deinen Drive-Ordner eintragen, z.&nbsp;B. <code>G:\Meine Ablage\PreisPilot</code>. PreisPilot legt dort täglich automatisch eine Sicherung ab (die letzten 14 bleiben erhalten). Auf einem anderen Rechner: PreisPilot starten → „Sicherung einspielen“ → fertig umgezogen.</p>
+</section>
+
+<section>
+  <h2><span class="num">9</span>Vom Handy oder anderen Rechnern draufschauen</h2>
+  <p>Dieser Rechner ist die Zentrale. Da du Tailscale schon nutzt: Auf dem anderen Gerät (auch Handy) einfach im Browser eingeben:</p>
+  <p style="text-align:center"><code>http://RECHNERNAME:3210</code></p>
+  <p class="muted">RECHNERNAME = der Tailscale-Name dieses Rechners (steht in der Tailscale-App). Du siehst und bedienst dann genau dasselbe Dashboard.</p>
+</section>
+
+<section>
+  <h2><span class="num">10</span>Wenn mal was hakt</h2>
+  <table>
+    <tr><td>Dashboard geht nicht auf</td><td>Läuft der Motor? <code>Start.bat</code> doppelklicken. Wenn er schon läuft, öffnet sich einfach das Dashboard erneut.</td></tr>
+    <tr><td>„Kein Preis erkannt“</td><td>In den Artikel-Details den Klick-Helfer nutzen (Schritt 4) – einmal den Preis anklicken, Problem gelöst für den ganzen Shop.</td></tr>
+    <tr><td>„Shop blockiert den Abruf“</td><td>Erweiterte Erkennung installieren (Schritt 4) – damit kommt PreisPilot an den meisten Schutzmauern vorbei.</td></tr>
+    <tr><td>Falscher Preis erkannt</td><td>Meist wurde ein durchgestrichener UVP erwischt. Klick-Helfer nutzen und exakt den richtigen Preis anklicken.</td></tr>
+    <tr><td>Ein Artikel macht dauernd Fehler</td><td>PreisPilot prüft ihn automatisch seltener, statt den Shop zu nerven. Details stehen im Reiter „Meldungen“.</td></tr>
+  </table>
+  <div class="achtung">Bitte mit Maß: Sehr kurze Prüfintervalle (unter ~15 Minuten) bei vielen Artikeln desselben Shops können dazu führen, dass der Shop deine Internetadresse zeitweise sperrt. Die Standardeinstellung (60 Minuten) ist bewusst freundlich gewählt.</div>
+</section>
+
+<p class="muted" style="text-align:center">PreisPilot V1 · Deine Daten bleiben komplett auf deinem Rechner (Ordner <code>data</code>).</p>
+</main>
+</body>
+</html>
